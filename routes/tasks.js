@@ -82,7 +82,7 @@ function createTaskRouter(initialTasks = sampleTasks) {
 
   function parseId(req, res) {
     const id = Number(req.params.id);
-    if (!/^\\d+$/.test(req.params.id) || !Number.isSafeInteger(id) || id <= 0) {
+    if (!/^\d+$/.test(req.params.id) || !Number.isSafeInteger(id) || id <= 0) {
       res.status(400).json({ message: 'Task ID must be a positive integer.' });
       return null;
     }
