@@ -1,36 +1,47 @@
-# TaskFlow - Team Task Management API
+# TASKFLOW - Gorev ve Proje Yonetim Sistemi API'si
 
-## Project Purpose
-TaskFlow is a REST API for a software company that needs a simple way to coordinate work across its team. The system allows tasks to be created, assigned to team members, listed, viewed, updated and deleted. The project demonstrates the Node.js and Express.js backend concepts covered in the five-day training program.
+**Ogrenci:** Zeynep Aslan  
+**Egitmen:** Musa Kolcuk  
+**Teknolojiler:** Node.js, Express.js, REST API, JSON, Logger Middleware
 
-## Scenario
-A software company wants to follow the work assigned to its employees. Team members and project coordinators need to see each task's description, responsible assignee, priority and current status. The API provides a central task resource for these operations.
+## 1. Projenin Amaci
+TaskFlow, bir yazilim sirketinin ekip icindeki gorevleri olusturmasini, calisanlara atamasini ve gorev durumlarini takip etmesini saglayan bir REST API projesidir. Proje; Node.js ve Express.js ile sunucu gelistirme, routing, JSON veri alisverisi, CRUD islemleri ve temel middleware kullanimi becerilerini uygulamali olarak gosterir.
 
-## Main Features
-- Create a task with a title, description, priority and assignee.
-- List all tasks.
-- Retrieve a task by its ID.
-- Update task details, priority, assignee or status.
-- Delete a task.
-- Validate required task fields and allowed priority/status values.
-- Log each request's HTTP method, endpoint and timestamp through logger middleware.
+## 2. Proje Senaryosu
+Bir yazilim sirketinde proje yoneticileri ve ekip uyeleri yapilacak isleri ortak bir sistem uzerinden takip etmek ister. Her gorev icin baslik, aciklama, oncelik, sorumlu calisan ve mevcut durum bilgileri tutulur. Boylece gorevlerin kime atandigi ve hangi asamada oldugu API uzerinden goruntulenebilir ve guncellenebilir.
 
-## Task Data Model
-Each task contains `id`, `title`, `description`, `priority`, `assignee`, `status`, `createdAt` and `updatedAt`. Priority values are `low`, `medium` and `high`. Status values are `pending`, `in_progress` and `completed`.
+## 3. Temel Ozellikler
+- Yeni gorev olusturma ve bir calisana atama.
+- Tum gorevleri listeleme ve ID ile gorev detayini goruntuleme.
+- Gorev bilgilerini, sorumlusunu, onceligini ve durumunu guncelleme.
+- Gorev silme.
+- Her istegin yontemini, endpoint bilgisini ve zaman damgasini kaydeden Logger middleware.
 
-## REST API Design
-| Method | Endpoint | Purpose | Success response |
+## 4. Gorev Veri Modeli
+| Alan | Aciklama |
+|---|---|
+| id | Otomatik olusturulan gorev numarasi |
+| title | Gorev basligi |
+| description | Gorev aciklamasi |
+| priority | low, medium veya high |
+| assignee | Gorevden sorumlu ekip uyesi |
+| status | pending, in_progress veya completed |
+| createdAt | Olusturulma zamani |
+| updatedAt | Son guncellenme zamani |
+
+## 5. REST API Endpoint'leri
+| HTTP yontemi | Endpoint | Islev | Basarili yanit |
 |---|---|---|---|
-| GET | `/tasks` | List tasks | 200 OK |
-| GET | `/tasks/:id` | Get task details | 200 OK |
-| POST | `/tasks` | Create a task | 201 Created |
-| PUT | `/tasks/:id` | Update a task | 200 OK |
-| DELETE | `/tasks/:id` | Delete a task | 200 OK |
+| POST | /tasks | Gorev olusturma | 201 Created |
+| GET | /tasks | Gorevleri listeleme | 200 OK |
+| GET | /tasks/:id | Gorev detayi | 200 OK |
+| PUT | /tasks/:id | Gorev guncelleme | 200 OK |
+| DELETE | /tasks/:id | Gorev silme | 200 OK |
 
-Invalid request data returns `400 Bad Request`. A valid ID that does not match a task returns `404 Not Found`.
+Gecersiz istek verileri 400 Bad Request, bulunmayan gorev kimlikleri 404 Not Found yaniti uretir.
 
-## Middleware
-The logger middleware runs for incoming requests and records the HTTP method, original endpoint and ISO timestamp in the Node.js terminal.
+## 6. Middleware ve Veri Saklama
+Logger middleware gelen her istegin HTTP yontemini, endpoint bilgisini ve ISO zaman damgasini terminale yazar. Egitim kapsamini sade tutmak icin gorevler bellek dizisinde saklanir; sunucu yeniden baslatildiginda oturum sirasinda eklenen veya guncellenen kayitlar sifirlanir.
 
-## Data Storage and Scope
-This training version stores tasks in an in-memory array. Records created or updated during a session are reset when the server restarts. Database persistence, authentication, advanced filters, pagination, validation middleware and reporting endpoints are optional extensions and are outside the required five-day scope.
+## 7. Test ve Teslim
+Postman koleksiyonu gorev ekleme, listeleme, detay goruntuleme, guncelleme ve silme isteklerini icerir. Proje kaynak kodu, package.json, README kurulum notu, bu proje tanitim dokumani ve Postman test kanitlari tek bir public GitHub deposunda sunulur.
