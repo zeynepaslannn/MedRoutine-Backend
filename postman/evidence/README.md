@@ -1,0 +1,1 @@
+Bu klasore guncel TaskFlow API'si ile Postman testleri yapildiktan sonra POST, GET liste, GET detay, PUT, DELETE ve Logger terminal ekran goruntulerini ekleyin. Eski MedRoutine hatirlatici API ekran goruntuleri bu surum icin kanit degildir.

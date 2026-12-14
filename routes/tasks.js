@@ -9,7 +9,7 @@ const sampleTasks = [
     title: 'Prepare API endpoint documentation',
     description: 'Document the request and response examples for the task endpoints.',
     priority: 'high',
-    assignee: 'Zeynep Aslan',
+    assignee: 'Can Yilmaz',
     status: 'in_progress',
     createdAt: '2026-12-10T09:00:00.000Z',
     updatedAt: '2026-12-11T10:30:00.000Z'
@@ -19,7 +19,7 @@ const sampleTasks = [
     title: 'Review project requirements',
     description: 'Check the required deliverables and confirm the project scope with the team.',
     priority: 'medium',
-    assignee: 'Mert Kaya',
+    assignee: 'Can Yilmaz',
     status: 'pending',
     createdAt: '2026-12-10T09:15:00.000Z',
     updatedAt: '2026-12-10T09:15:00.000Z'

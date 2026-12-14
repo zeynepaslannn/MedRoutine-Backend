@@ -1,7 +1,7 @@
 # TASKFLOW - Gorev ve Proje Yonetim Sistemi API'si
 
 **Ogrenci:** Zeynep Aslan  
-**Egitmen:** Musa Kolcuk  
+**Egitmen:** Musa Kolçuk  
 **Teknolojiler:** Node.js, Express.js, REST API, JSON, Logger Middleware
 
 ## 1. Projenin Amaci
