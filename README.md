@@ -1,80 +1,81 @@
-# MedRoutine – Medication & Daily Routine Management API
+# TaskFlow - Team Task Management API
 
-MedRoutine is a beginner-friendly REST API project developed with Node.js and Express.js. It helps users organize reminders they enter themselves, such as medication reminders, skincare routines, and other daily tasks. It does not provide medical advice or recommend medication doses.
-
-## Technologies
-- Node.js
-- Express.js
-- REST API
-- JSON
-- Middleware
-- Postman (for endpoint testing)
+A REST API for a software team to create, assign, track, update and delete tasks. Built with Node.js and Express.js for the backend programming project.
 
 ## Requirements
-- Node.js (LTS recommended)
+- Node.js 18 or newer
 - npm
-- Postman (optional, for testing)
+- Postman (for manual API testing)
 
-## Installation
-1. Download or clone this repository.
-2. Open the project folder in VS Code.
-3. Open the terminal in the project folder.
-4. Install dependencies:
+## Install and run
+```bash
+npm install
+npm start
+```
 
-   ```bash
-   npm install
-   ```
+The API starts at `http://localhost:3000`. Development mode is available with `npm run dev`.
 
-5. Start the server:
+## Run automated tests
+```bash
+npm test
+```
 
-   ```bash
-   npm start
-   ```
+The tests use Node.js's built-in test runner and the native Fetch API; no additional test framework is required.
 
-6. Open `http://localhost:3000` in your browser.
-
-## API Endpoints
+## API endpoints
 | Method | Endpoint | Description |
 |---|---|---|
+| GET | `/` | API welcome message and endpoint list |
 | GET | `/tasks` | List all tasks |
-| GET | `/tasks/:id` | Get a task by ID |
+| GET | `/tasks/:id` | Get one task by ID |
 | POST | `/tasks` | Create a task |
 | PUT | `/tasks/:id` | Update a task |
 | DELETE | `/tasks/:id` | Delete a task |
 
-### Example POST body
+### Example POST request
+`POST http://localhost:3000/tasks`
 ```json
 {
-  "title": "Evening skincare routine",
-  "description": "Complete the personal evening care routine.",
-  "category": "routine",
-  "scheduledTime": "20:30",
-  "priority": "medium"
+  "title": "Prepare sprint review",
+  "description": "Collect the completed work and prepare the team review.",
+  "priority": "high",
+  "assignee": "Zeynep Aslan"
 }
 ```
 
-Allowed categories: `medication`, `routine`, `other`.
-Allowed priorities: `low`, `medium`, `high`.
-Allowed statuses: `pending`, `completed`.
+Allowed `priority` values: `low`, `medium`, `high`.
+Allowed `status` values: `pending`, `in_progress`, `completed`.
+`status` defaults to `pending` when a new task is created.
 
-## Middleware
-The logger middleware records each incoming request's HTTP method, endpoint, and timestamp in the terminal.
+## Postman
+Import `postman/TaskFlow-Postman-Collection.json` into Postman. The collection includes create, list, detail, update and delete requests, plus basic response assertions. Set `baseUrl` to `http://localhost:3000`. Run the requests in collection order so the create request stores the new task ID for subsequent requests.
 
-## Data Storage Note
-This first version uses an in-memory array to keep the project focused on the course requirements. Data is reset when the server restarts. A database can be added as an optional extension later.
+## Logger middleware
+Every incoming request is logged to the terminal with its ISO timestamp, HTTP method and endpoint, for example:
+```text
+[2026-12-14T10:30:00.000Z] POST /tasks
+```
 
-## Project Structure
+## Project structure
 ```text
 MedRoutine-Backend/
+├── docs/
+│   ├── Project-Introduction.md
+│   └── TaskFlow_Project-Introduction.docx
 ├── middleware/
 │   └── logger.js
+├── postman/
+│   └── TaskFlow-Postman-Collection.json
 ├── routes/
 │   └── tasks.js
-├── docs/
-│   └── Project-Introduction.md
+├── tests/
+│   └── tasks.test.js
+├── .gitignore
 ├── package.json
 ├── package-lock.json
-├── .gitignore
 ├── README.md
 └── server.js
 ```
+
+## Scope note
+Tasks are stored in an in-memory array for this training project and reset when the server process restarts. Advanced filters, search, pagination, authentication, database persistence and reporting routes are optional extensions and are not part of the required scope.
