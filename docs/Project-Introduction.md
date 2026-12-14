@@ -1,24 +1,36 @@
-# MedRoutine – Project Introduction
+# TaskFlow - Team Task Management API
 
-## Purpose
-MedRoutine is a REST API designed to organize user-created medication reminders and daily routines in one place. The project demonstrates the practical use of Node.js and Express.js concepts covered in backend development training.
+## Project Purpose
+TaskFlow is a REST API for a software company that needs a simple way to coordinate work across its team. The system allows tasks to be created, assigned to team members, listed, viewed, updated and deleted. The project demonstrates the Node.js and Express.js backend concepts covered in the five-day training program.
 
 ## Scenario
-A user wants to keep track of personal reminders, such as a medication reminder entered according to their own prescription, a morning skincare routine, or another daily task. The API allows the user to create, view, update, and delete these tasks.
+A software company wants to follow the work assigned to its employees. Team members and project coordinators need to see each task's description, responsible assignee, priority and current status. The API provides a central task resource for these operations.
 
 ## Main Features
-- Create a new reminder or routine task.
+- Create a task with a title, description, priority and assignee.
 - List all tasks.
-- View the details of a selected task.
-- Update task information and completion status.
+- Retrieve a task by its ID.
+- Update task details, priority, assignee or status.
 - Delete a task.
-- Record incoming API requests through logger middleware.
+- Validate required task fields and allowed priority/status values.
+- Log each request's HTTP method, endpoint and timestamp through logger middleware.
 
-## API Design
-The system follows REST API principles. The `/tasks` resource supports the five basic CRUD operations through GET, POST, PUT, and DELETE HTTP methods.
+## Task Data Model
+Each task contains `id`, `title`, `description`, `priority`, `assignee`, `status`, `createdAt` and `updatedAt`. Priority values are `low`, `medium` and `high`. Status values are `pending`, `in_progress` and `completed`.
 
-## Data Fields
-Each task contains an ID, title, description, category, scheduled time, priority, status, and creation timestamp. Categories include medication, routine, and other. Status can be pending or completed.
+## REST API Design
+| Method | Endpoint | Purpose | Success response |
+|---|---|---|---|
+| GET | `/tasks` | List tasks | 200 OK |
+| GET | `/tasks/:id` | Get task details | 200 OK |
+| POST | `/tasks` | Create a task | 201 Created |
+| PUT | `/tasks/:id` | Update a task | 200 OK |
+| DELETE | `/tasks/:id` | Delete a task | 200 OK |
 
-## Scope and Limitation
-The project is a reminder-management tool only. It does not diagnose conditions, recommend treatments, or calculate medication doses. The initial version stores data in memory, so records are reset when the server stops. Persistent database storage may be added as a future improvement.
+Invalid request data returns `400 Bad Request`. A valid ID that does not match a task returns `404 Not Found`.
+
+## Middleware
+The logger middleware runs for incoming requests and records the HTTP method, original endpoint and ISO timestamp in the Node.js terminal.
+
+## Data Storage and Scope
+This training version stores tasks in an in-memory array. Records created or updated during a session are reset when the server restarts. Database persistence, authentication, advanced filters, pagination, validation middleware and reporting endpoints are optional extensions and are outside the required five-day scope.
