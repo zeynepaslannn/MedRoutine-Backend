@@ -1,11 +1,15 @@
 {
-  "name": "medroutine-backend",
-  "version": "1.0.0",
-  "description": "Medication reminder and daily routine task management REST API built with Node.js and Express.js",
+  "name": "taskflow-team-task-api",
+  "version": "2.0.0",
+  "description": "TaskFlow team task management REST API built with Node.js and Express.js",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
     "express": "^4.21.2"
