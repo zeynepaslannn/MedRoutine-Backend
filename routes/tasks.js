@@ -55,7 +55,7 @@ function validateTask(input, { partial = false } = {}) {
   if (input.title !== undefined && (typeof input.title !== 'string' || !input.title.trim())) {
     errors.push('title must be a non-empty string.');
   }
-  if (input.description !== undefined && typeof input.description !== 'string') {
+  if (input.description !== undefined && (typeof input.description !== 'string' || !input.description.trim())) {
     errors.push('description must be a string.');
   }
   if (input.priority !== undefined && !validPriorities.includes(input.priority)) {
@@ -82,7 +82,7 @@ function createTaskRouter(initialTasks = sampleTasks) {
 
   function parseId(req, res) {
     const id = Number(req.params.id);
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!/^\\d+$/.test(req.params.id) || !Number.isSafeInteger(id) || id <= 0) {
       res.status(400).json({ message: 'Task ID must be a positive integer.' });
       return null;
     }

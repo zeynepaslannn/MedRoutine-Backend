@@ -1,19 +1,36 @@
 # TaskFlow Postman Test Kontrol Listesi
 
-1. Proje klasorunde npm install komutunu calistirin.
-2. Sunucuyu npm start ile baslatin.
-3. Terminalde TaskFlow API is running at http://localhost:3000 mesajini dogrulayin.
-4. postman/TaskFlow-Postman-Collection.json dosyasini Postman'a import edin.
-5. Istekleri koleksiyon sirasiyla calistirin.
+## Çalıştırma
 
-| Sira | Istek | Beklenen durum |
+1. Depo klasöründe `npm install` komutunu çalıştırın.
+2. API'yi `npm start` ile başlatın.
+3. Postman'a `postman/TaskFlow.postman_collection.json` dosyasını aktarın.
+4. Collection değişkeni `baseUrl` değerini `http://localhost:3000` olarak bırakın.
+5. Collection Runner'da istekleri tanımlı sırayla çalıştırın. İlk POST isteği ID'yi `taskId` collection değişkenine kaydeder.
+
+## Olumlu senaryolar
+
+| Sıra | İstek | Beklenen durum |
 |---:|---|---:|
-| 1 | POST /tasks | 201 Created |
-| 2 | GET /tasks | 200 OK |
-| 3 | GET /tasks/:id | 200 OK |
-| 4 | PUT /tasks/:id | 200 OK |
-| 5 | DELETE /tasks/:id | 200 OK |
-| 6 | GET /tasks/999999 | 404 Not Found |
-| 7 | Gecersiz POST /tasks | 400 Bad Request |
+| 1 | POST /tasks | 201 |
+| 2 | GET /tasks | 200 |
+| 3 | GET /tasks/:id | 200 |
+| 4 | PUT /tasks/:id | 200 |
+| 5 | Güncellenen görevi yeniden GET ile doğrula | 200 |
+| 6 | DELETE /tasks/:id | 200 |
+| 7 | Silinen görevi yeniden GET ile sorgula | 404 |
 
-Postman CRUD ekran goruntulerini ve Logger terminal kaydini guncel TaskFlow API'siyle test ettikten sonra postman/evidence/ klasorune ekleyin. Eski hatirlatici API surumune ait ekran goruntuleri TaskFlow kaniti degildir.
+## Olumsuz senaryolar
+
+| Senaryo | Beklenen durum |
+|---|---:|
+| Var olmayan görev ID'si | 404 |
+| Sayı olmayan görev ID'si | 400 |
+| Eksik zorunlu alan | 400 |
+| Geçersiz priority | 400 |
+| Geçersiz status | 400 |
+| Hatalı veri tipi veya boş metin | 400 |
+| Boş PUT gövdesi | 400 |
+| Hatalı JSON gövdesi | 400 |
+
+Her istekte durum kodu ve response body assertion'ları bulunur. Negatif isteklerde 400/404 dönmesi beklenen bir sonuçtur; bu assertion'lar PASS olmalıdır.

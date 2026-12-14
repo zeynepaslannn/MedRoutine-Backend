@@ -4,13 +4,14 @@ const { createTaskRouter } = require('./routes/tasks');
 
 function createApp(options = {}) {
   const app = express();
-  app.use(express.json());
+  // Logger önce çalışır; hatalı JSON istekleri de kayda alınır.
   app.use(logger);
+  app.use(express.json());
 
   app.get('/', (req, res) => {
     res.status(200).json({
-      name: 'TaskFlow - Team Task Management API',
-      message: 'The TaskFlow REST API is running.',
+      name: 'TaskFlow – Görev ve Proje Yönetim Sistemi API',
+      message: 'TaskFlow REST API çalışıyor.',
       endpoints: {
         createTask: 'POST /tasks',
         listTasks: 'GET /tasks',
@@ -28,10 +29,11 @@ function createApp(options = {}) {
   });
 
   app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
     if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
       return res.status(400).json({ message: 'Request body must contain valid JSON.' });
     }
-    return next(err);
+    return res.status(500).json({ message: 'Unexpected server error.' });
   });
 
   return app;
@@ -42,7 +44,7 @@ const PORT = Number(process.env.PORT) || 3000;
 
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`TaskFlow API is running at http://localhost:${PORT}`);
+    console.log(`TaskFlow API http://localhost:${PORT} adresinde çalışıyor.`);
   });
 }
 

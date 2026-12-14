@@ -1,47 +1,39 @@
-# TASKFLOW - Gorev ve Proje Yonetim Sistemi API'si
+# TaskFlow – Proje Tanıtım Dokümanı
 
-**Ogrenci:** Zeynep Aslan  
-**Egitmen:** Musa Kolçuk  
-**Teknolojiler:** Node.js, Express.js, REST API, JSON, Logger Middleware
+**Proje:** Görev ve Proje Yönetim Sistemi API  
+**Teknolojiler:** Node.js, Express.js, JavaScript, REST API, JSON  
+**Öğrenci:** Zeynep Aslan
 
-## 1. Projenin Amaci
-TaskFlow, bir yazilim sirketinin ekip icindeki gorevleri olusturmasini, calisanlara atamasini ve gorev durumlarini takip etmesini saglayan bir REST API projesidir. Proje; Node.js ve Express.js ile sunucu gelistirme, routing, JSON veri alisverisi, CRUD islemleri ve temel middleware kullanimi becerilerini uygulamali olarak gosterir.
+## 1. Projenin amacı
 
-## 2. Proje Senaryosu
-Bir yazilim sirketinde proje yoneticileri ve ekip uyeleri yapilacak isleri ortak bir sistem uzerinden takip etmek ister. Her gorev icin baslik, aciklama, oncelik, sorumlu calisan ve mevcut durum bilgileri tutulur. Boylece gorevlerin kime atandigi ve hangi asamada oldugu API uzerinden goruntulenebilir ve guncellenebilir.
+TaskFlow, bir yazılım şirketinin ekip içindeki görevleri merkezi bir API üzerinden yönetebilmesi amacıyla geliştirilmiştir. Proje, beş günlük Node.js Backend Programlama eğitimi kapsamında öğrenilen temel backend kavramlarını uygulamalı olarak bir araya getirir. Sistem; görev oluşturma, listeleme, detay görüntüleme, güncelleme ve silme işlemlerini REST API yaklaşımıyla sunar.
 
-## 3. Temel Ozellikler
-- Yeni gorev olusturma ve bir calisana atama.
-- Tum gorevleri listeleme ve ID ile gorev detayini goruntuleme.
-- Gorev bilgilerini, sorumlusunu, onceligini ve durumunu guncelleme.
-- Gorev silme.
-- Her istegin yontemini, endpoint bilgisini ve zaman damgasini kaydeden Logger middleware.
+## 2. Proje senaryosu
 
-## 4. Gorev Veri Modeli
-| Alan | Aciklama |
-|---|---|
-| id | Otomatik olusturulan gorev numarasi |
-| title | Gorev basligi |
-| description | Gorev aciklamasi |
-| priority | low, medium veya high |
-| assignee | Gorevden sorumlu ekip uyesi |
-| status | pending, in_progress veya completed |
-| createdAt | Olusturulma zamani |
-| updatedAt | Son guncellenme zamani |
+Bir yazılım ekibinde proje yöneticisi, yapılacak işleri çalışanlara atamak ve görevlerin hangi aşamada olduğunu takip etmek ister. TaskFlow'da her görev için başlık, açıklama, öncelik, sorumlu çalışan ve durum bilgileri tutulur. Ekip üyeleri HTTP istekleri aracılığıyla görevleri yönetebilir.
 
-## 5. REST API Endpoint'leri
-| HTTP yontemi | Endpoint | Islev | Basarili yanit |
-|---|---|---|---|
-| POST | /tasks | Gorev olusturma | 201 Created |
-| GET | /tasks | Gorevleri listeleme | 200 OK |
-| GET | /tasks/:id | Gorev detayi | 200 OK |
-| PUT | /tasks/:id | Gorev guncelleme | 200 OK |
-| DELETE | /tasks/:id | Gorev silme | 200 OK |
+## 3. Kullanılan teknolojiler
 
-Gecersiz istek verileri 400 Bad Request, bulunmayan gorev kimlikleri 404 Not Found yaniti uretir.
+- **Node.js:** Sunucu tarafında JavaScript çalıştırma ortamı.
+- **Express.js:** HTTP sunucusu, middleware ve routing yapısı.
+- **REST API:** Kaynaklara HTTP metotlarıyla erişim.
+- **JSON:** İstek ve yanıt veri biçimi.
+- **Node.js node:test:** Otomatik test altyapısı.
 
-## 6. Middleware ve Veri Saklama
-Logger middleware gelen her istegin HTTP yontemini, endpoint bilgisini ve ISO zaman damgasini terminale yazar. Egitim kapsamini sade tutmak icin gorevler bellek dizisinde saklanir; sunucu yeniden baslatildiginda oturum sirasinda eklenen veya guncellenen kayitlar sifirlanir.
+## 4. Temel sistem özellikleri
 
-## 7. Test ve Teslim
-Postman koleksiyonu gorev ekleme, listeleme, detay goruntuleme, guncelleme ve silme isteklerini icerir. Proje kaynak kodu, package.json, README kurulum notu, bu proje tanitim dokumani ve Postman test kanitlari tek bir public GitHub deposunda sunulur.
+TaskFlow yeni görev oluşturabilir, tüm görevleri listeleyebilir ve ID üzerinden tekil görev detayını döndürebilir. Görev alanları PUT isteğiyle güncellenebilir ve görevler DELETE isteğiyle silinebilir. Görevler çalışanlara atanır; öncelik değerleri low, medium veya high, durum değerleri pending, in_progress veya completed olabilir. Eksik veya geçersiz girişler 400, bulunamayan görevler 404 durum koduyla yanıtlanır.
+
+## 5. Görev veri modeli
+
+Her kayıt; otomatik oluşturulan id, title, description, priority, assignee, status, createdAt ve updatedAt alanlarını içerir. ID pozitif tam sayıdır. Tarih alanları ISO 8601 biçimindedir. Oluşturma anında iki tarih alanı aynı zamanı taşır; güncellemede updatedAt yenilenir.
+
+## 6. API ve middleware
+
+Temel uç noktalar POST /tasks, GET /tasks, GET /tasks/:id, PUT /tasks/:id ve DELETE /tasks/:id şeklindedir. Logger middleware her isteğin HTTP metodunu, endpoint'ini ve ISO timestamp bilgisini terminale yazar. Logger, hatalı JSON isteklerinin de kaydedilmesi için JSON body parser'dan önce çalıştırılır.
+
+## 7. Veri saklama ve test
+
+Eğitim kapsamını sade tutmak amacıyla görevler bellek dizisinde saklanır. Kalıcı veritabanı kullanılmaz; sunucu yeniden başlatıldığında çalışma sırasında eklenen veya değiştirilen kayıtlar kaybolur ve başlangıç örnek verileri yüklenir. Postman Collection olumlu CRUD akışını ve hatalı ID, eksik alan, geçersiz öncelik/durum, hatalı veri tipi, boş güncelleme ve hatalı JSON gibi olumsuz durumları kapsar.
+
+Proje; kaynak kod, kurulum notu (README), veri modeli ve API tasarımı, otomatik testler ve Postman koleksiyonu ile teslim edilmektedir. Gerçek Postman ekran görüntüleri ayrıca postman/evidence klasörüne eklenmelidir.

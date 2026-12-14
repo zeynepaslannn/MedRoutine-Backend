@@ -1,64 +1,144 @@
-# TASKFLOW - Gorev ve Proje Yonetim Sistemi API'si
+# TaskFlow – Görev ve Proje Yönetim Sistemi API
 
-TaskFlow, bir yazilim sirketindeki gorevlerin olusturulmasi, calisanlara atanmasi, takip edilmesi, guncellenmesi ve silinmesi icin Node.js ve Express.js ile gelistirilmis bir REST API'dir.
+TaskFlow, bir yazılım şirketindeki ekip görevlerinin oluşturulması, çalışanlara atanması, önceliklendirilmesi ve durumlarının takip edilmesi için Node.js ve Express.js ile geliştirilmiş bir REST API bitirme projesidir.
 
-## Gereksinimler
-- Node.js 18 veya uzeri
-- npm
-- Postman (API testleri icin)
+> **Repository notu:** GitHub deposu henüz `MedRoutine-Backend` adını taşımaktadır. Depo adı GitHub ayarlarından `TaskFlow-Backend` olarak değiştirildiğinde aşağıdaki yeni URL kullanılabilir. Şu an geçerli adres `https://github.com/zeynepaslannn/MedRoutine-Backend.git` şeklindedir.
 
-## Kurulum ve calistirma
-Depo klasorunde terminal acip asagidaki komutlari calistirin:
+## Projenin amacı ve senaryosu
+
+Beş günlük Node.js Backend Programlama eğitimi kapsamında REST API, Express routing, CRUD işlemleri, JSON veri alışverişi ve logger middleware konularını uygulamalı olarak gösterir. Bir yazılım ekibindeki görevler başlık, açıklama, öncelik, sorumlu çalışan ve durum alanlarıyla yönetilir.
+
+## Kullanılan teknolojiler
+
+- Node.js 18 veya üzeri, Express.js 4
+- JavaScript (CommonJS), REST API ve JSON
+- Node.js yerleşik `node:test` test çalıştırıcısı
+
+## Sistem özellikleri
+
+Görev oluşturma, listeleme, ID ile detay görüntüleme, PUT ile kısmi güncelleme ve silme işlemleri bulunur. Öncelikler `low`, `medium`, `high`; durumlar `pending`, `in_progress`, `completed` değerlerini alır. Yeni görevde status belirtilmezse `pending` kullanılır. Hatalı girişler 400, bulunamayan görevler 404 döndürür.
+
+## Gereksinimler ve kurulum
+
+Gereksinimler: Node.js 18+, npm ve isteğe bağlı Postman.
+
+Mevcut repository adı korunurken:
 
 ```bash
+git clone https://github.com/zeynepaslannn/MedRoutine-Backend.git
+cd MedRoutine-Backend
 npm install
-npm start
 ```
 
-Sunucu `http://localhost:3000` adresinde calisir. Gelistirme modunda otomatik yeniden baslatma icin `npm run dev` kullanilabilir.
+GitHub deposu `TaskFlow-Backend` olarak yeniden adlandırıldıktan sonra:
 
-## Otomatik test
 ```bash
+git clone https://github.com/zeynepaslannn/TaskFlow-Backend.git
+cd TaskFlow-Backend
+npm install
+```
+
+## Projeyi çalıştırma ve otomatik test
+
+```bash
+npm start
 npm test
 ```
 
-Testler Node.js'in yerlesik `node:test` test calistiricisini ve Fetch API'sini kullanir.
+Sunucu varsayılan olarak `http://localhost:3000` adresinde çalışır. Geliştirme için `npm run dev` kullanılabilir. `npm test`, Node.js'in yerleşik test çalıştırıcısını ve Fetch API'sini kullanır.
+
+## Klasör yapısı
+
+```text
+TaskFlow-Backend/
+├── middleware/logger.js
+├── routes/tasks.js
+├── tests/tasks.test.js
+├── docs/
+│   ├── Project-Introduction.md
+│   ├── Data-Model-and-API-Design.md
+│   └── Postman-Test-Checklist.md
+├── postman/
+│   ├── TaskFlow.postman_collection.json
+│   └── evidence/README.md
+├── package.json
+├── package-lock.json
+├── server.js
+└── README.md
+```
+
+## Veri modeli
+
+| Alan | Tür | Açıklama |
+|---|---|---|
+| `id` | Number | Otomatik pozitif tam sayı |
+| `title` | String | Görev başlığı |
+| `description` | String | Görev açıklaması |
+| `priority` | String | low / medium / high |
+| `assignee` | String | Sorumlu çalışan |
+| `status` | String | pending / in_progress / completed |
+| `createdAt` | ISO date-time | Oluşturulma zamanı |
+| `updatedAt` | ISO date-time | Son güncellenme zamanı |
 
 ## API endpoint'leri
-| HTTP | Endpoint | Aciklama | Basari yaniti |
-|---|---|---|---|
-| GET | `/` | API karsilama mesaji ve endpoint listesi | 200 OK |
-| POST | `/tasks` | Yeni gorev olusturur ve sorumlu atar | 201 Created |
-| GET | `/tasks` | Tum gorevleri listeler | 200 OK |
-| GET | `/tasks/:id` | Gorev detayini getirir | 200 OK |
-| PUT | `/tasks/:id` | Gorevi gunceller | 200 OK |
-| DELETE | `/tasks/:id` | Gorevi siler | 200 OK |
 
-### Ornek POST istegi
-`POST http://localhost:3000/tasks`
+| HTTP | Endpoint | İşlev | Başarı kodu |
+|---|---|---|---:|
+| GET | `/` | API bilgisi ve endpoint listesi | 200 |
+| POST | `/tasks` | Görev oluşturur ve çalışan atar | 201 |
+| GET | `/tasks` | Görevleri listeler | 200 |
+| GET | `/tasks/:id` | Görev detayını getirir | 200 |
+| PUT | `/tasks/:id` | Gönderilen alanları günceller | 200 |
+| DELETE | `/tasks/:id` | Görevi siler | 200 |
+
+PUT mevcut uyumluluk için kısmi güncelleme yapar; boş gövde 400 döndürür.
+
+### Örnek POST isteği
+
+`POST /tasks`
+
 ```json
 {
-  "title": "Sprint degerlendirmesini hazirla",
-  "description": "Tamamlanan isleri topla ve ekip degerlendirmesi icin hazirla.",
+  "title": "Sprint değerlendirmesini hazırla",
+  "description": "Tamamlanan işleri topla ve ekip değerlendirmesine hazırla.",
   "priority": "high",
   "assignee": "Zeynep Aslan"
 }
 ```
 
-Priority degerleri: `low`, `medium`, `high`. Status degerleri: `pending`, `in_progress`, `completed`. Yeni gorev icin status varsayilan olarak `pending` olur. Gecersiz veri `400 Bad Request`, bulunamayan gorev `404 Not Found` doner.
+Başarılı yanıt 201 durum kodu ile `{ "message": "...", "data": { ... } }` yapısındadır. Görev ID'si ve tarih alanları sunucu tarafından oluşturulur.
+
+### Örnek hata yanıtları
+
+```json
+{ "message": "Validation failed.", "errors": ["priority must be one of: low, medium, high."] }
+```
+
+Geçersiz JSON veya ID için 400, bulunamayan görev ya da endpoint için 404, beklenmeyen sunucu hatası için 500 döndürülür.
 
 ## Logger middleware
-Logger middleware her istegin HTTP yontemini, endpoint'ini ve ISO zaman damgasini terminale yazar.
 
-## Postman ile test
-`postman/TaskFlow-Postman-Collection.json` dosyasini Postman'a Import edin. `baseUrl` degiskeni `http://localhost:3000` olarak ayarlanmistir. Koleksiyonu sirayla calistirin. POST istegi gorev ID'sini kaydeder; GET detay, PUT ve DELETE bu ID'yi kullanir. Koleksiyonda 404 ve 400 negatif testleri de vardir.
+Logger tüm HTTP isteklerini terminale aşağıdaki biçimde yazar:
 
-Postman CRUD ekran goruntulerini ve Logger terminal kaydini guncel TaskFlow API'siyle test ettikten sonra `postman/evidence/` klasorune ekleyin. Onceki hatirlatici API surumune ait ekran goruntulerini bu proje icin kullanmayin.
+```text
+[2026-12-14T12:00:00.000Z] POST /tasks
+[2026-12-14T12:00:01.000Z] GET /tasks
+```
 
-## Proje dokumanlari
-- `docs/Project-Introduction.md`: 1-2 sayfalik proje tanitimi (Ogrenci: Zeynep Aslan; Egitmen: Musa Kolçuk).
-- `docs/Data-Model-and-API-Design.md`: gorev veri modeli ve endpoint tasarimi.
-- `docs/Postman-Test-Checklist.md`: test adimlari ve beklenen durumlar.
+Hatalı JSON gövdelerinin de loglanabilmesi için logger, `express.json()` middleware'inden önce çalışır.
 
-## Veri saklama kapsami
-Gorevler egitim projesinde bellek dizisinde tutulur. Sunucu yeniden baslatildiginda oturum sirasinda eklenen veya guncellenen kayitlar sifirlanir. Veritabani, kimlik dogrulama, gelismis filtreleme, arama, sayfalama ve raporlama zorunlu bes gunluk egitim kapsaminda degildir.
+## Postman testlerinin çalıştırılması
+
+1. Sunucuyu `npm start` ile başlatın.
+2. `postman/TaskFlow.postman_collection.json` dosyasını Postman'a import edin.
+3. `baseUrl` collection variable değerini `http://localhost:3000` olarak doğrulayın.
+4. Collection Runner ile istekleri sırayla çalıştırın. İlk POST isteği oluşturulan ID'yi `taskId` collection variable olarak kaydeder.
+5. Pozitif CRUD ve negatif 400/404 assertion'larını kontrol edin.
+
+## Test ekran görüntüleri
+
+Güncel API'den alınmış gerçek Postman ekran görüntüleri `postman/evidence/` klasörüne eklenmelidir. Dosya isimleri ve çekim yönergeleri bu klasörün README dosyasında listelenir. Eski MedRoutine ilaç hatırlatma API'si görselleri TaskFlow kanıtı olarak kullanılmamalıdır.
+
+## Verilerin saklanma yöntemi
+
+Görevler veritabanında değil, bellekteki JavaScript dizisinde tutulur. Sunucu yeniden başlatıldığında çalışma sırasında eklenen veya değiştirilen kayıtlar kalıcı olmaz; örnek görev listesi yeniden yüklenir.

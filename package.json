@@ -1,7 +1,7 @@
 {
-  "name": "taskflow-team-task-api",
+  "name": "taskflow-backend",
   "version": "2.0.0",
-  "description": "TaskFlow team task management REST API built with Node.js and Express.js",
+  "description": "Task and Project Management REST API built with Node.js and Express.js",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
